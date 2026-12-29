@@ -4,8 +4,11 @@ A ~360-line C++17 program that reads a protein structure and scores it with **sw
 scoring terms chosen by name at runtime**.
 
 That last part is the whole point. It reproduces, at toy scale, the architectural idea behind
-[Masala](https://github.com/MasalaDev/Masala) — a minimal core, with scoring and sampling
-supplied by plugins. The core (`src/main.cpp`) does not name a single scoring term; terms
+[Masala](https://github.com/flatironinstitute/masala_public) — a minimal core, with scoring and
+sampling supplied by plugins. Masala keeps its
+[standard plugins](https://github.com/flatironinstitute/masala_public_standard_plugins) in a
+separate repository from the core for exactly this reason: so that plugin authors never have to
+touch core code. The core here (`src/main.cpp`) does not name a single scoring term; terms
 announce themselves to it during static initialisation.
 
 No dependencies, no build system, one `g++` line.
@@ -117,7 +120,7 @@ Five checks, each catching a different class of error:
    and still produces numbers. A fixed-column reader is unmoved.
 
 Checks 1 and 2 are the same geometric-invariance reasoning as the equivariance test suite in
-[aidd-generative-protein-design](../aidd-generative-protein-design).
+[aidd-generative-protein-design](https://github.com/abmurth/aidd-generative-protein-design).
 
 ### Why SASA is not exactly rotation invariant
 
